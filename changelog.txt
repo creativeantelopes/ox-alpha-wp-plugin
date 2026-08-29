@@ -1,0 +1,70 @@
+============================================================
+ OX ALPHA — AI CHAT ASSISTANT FOR WORDPRESS
+ Change Log
+ https://your-site.com/ox-alpha
+============================================================
+
+All notable changes to this plugin are documented in this file.
+Format based on Keep a Changelog (https://keepachangelog.com).
+
+------------------------------------------------------------
+[1.0.0] — 2025-01-15
+------------------------------------------------------------
+Added
+  • Initial public release 🎉
+  • AI chat assistant with support for OpenAI (gpt-4o-mini)
+    and Anthropic Claude providers — user supplies own API key
+  • Optional live web search integration via Tavily API
+  • Conversation memory per visitor session (transient-based,
+    2-hour retention, last 10 messages)
+  • Site-content awareness: top pages automatically injected
+    into the AI system prompt
+  • Shortcode [ox_alpha_chat] for embedding the chat anywhere
+    (posts, pages, widgets, page builders)
+  • Floating chat bubble widget with toggle, optional in settings
+  • Admin settings panel (Settings → OX Alpha):
+      – AI provider selection (OpenAI / Claude)
+      – LLM API key
+      – Tavily search API key
+      – Web search on/off toggle
+      – Floating widget on/off toggle
+      – Custom widget title and greeting message
+  • REST API endpoint: /wp-json/ox-alpha/v1/chat
+  • Basic per-IP rate limiting (10 requests per minute)
+  • Frontend widget with unified session ID, greeting message,
+    Enter-key sending, and mobile-friendly layout
+  • Customizable CSS (all classes prefixed with "oxa-")
+
+Security
+  • LLM output rendered as plain text (XSS-safe by default)
+  • Nonce verification on frontend REST requests
+  • Input sanitization via sanitize_textarea_field / sanitize_key
+  • ABSPATH check on all PHP files to prevent direct access
+
+Known Limitations
+  • Conversation history stored as transients (not persistent
+    across cache flushes); database storage planned for 1.1
+  • No CAPTCHA on the public REST endpoint yet
+  • API keys stored in the WordPress options table;
+    wp-config.php constant support planned for 1.1
+
+------------------------------------------------------------
+[Unreleased] — Planned for 1.1.0
+------------------------------------------------------------
+Planned
+  • RAG (Retrieval-Augmented Generation) over WordPress content
+    — accurate answers from your own pages/PDFs via embeddings
+  • Persistent conversation logging + admin analytics dashboard
+  • API key definition via wp-config.php constants
+  • CAPTCHA / Turnstile protection for the chat endpoint
+  • WooCommerce product-aware answers
+  • Multi-language widget support (i18n)
+  • Streaming responses (typewriter effect)
+
+============================================================
+ Legend:
+   Added    = new features
+   Changed  = changes to existing functionality
+   Security = security fixes/improvements
+   Fixed    = bug fixes
+============================================================
