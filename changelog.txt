@@ -1,8 +1,7 @@
 ============================================================
  OX ALPHA — AI CHAT ASSISTANT FOR WORDPRESS
  Change Log
- https://your-site.com/ox-alpha
-============================================================
+ ============================================================
 
 All notable changes to this plugin are documented in this file.
 Format based on Keep a Changelog (https://keepachangelog.com).
